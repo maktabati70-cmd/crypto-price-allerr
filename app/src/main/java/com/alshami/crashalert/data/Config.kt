@@ -8,7 +8,7 @@ data class MonitorSettings(
     val pollSec: Int = 5,
     /** Empty set = all USDT spot pairs. */
     val symbols: Set<String> = Config.DEFAULT_SYMBOLS,
-    val exchanges: Set<String> = setOf("binance", "bybit", "okx"),
+    val exchanges: Set<String> = setOf("binance", "bybit", "okx", "pionex"),
 )
 
 object Config {

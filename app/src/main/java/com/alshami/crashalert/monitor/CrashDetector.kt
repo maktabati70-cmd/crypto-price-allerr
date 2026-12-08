@@ -19,7 +19,7 @@ data class CrashEvent(
  * Rolling-window crash detection, per exchange + symbol:
  * drop = (highest price seen in the last `windowSec` − current) / highest × 100.
  * Fires when drop ≥ dropPercent. One alert per coin per cooldown period
- * (across all exchanges, so the same crash isn't sent three times).
+ * (across all exchanges, so the same crash isn't sent several times).
  */
 class CrashDetector {
     private class Sample(val t: Long, val p: Double)

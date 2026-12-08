@@ -28,7 +28,8 @@ object Messages {
         else "✅ أنت مشترك بالفعل في تنبيهات Crypto Crash Alert."
         return "$head\n\n" +
             "ستصلك رسالة عند هبوط أي عملة مراقَبة بنسبة <b>${num(s.dropPercent)}%</b> أو أكثر " +
-            "خلال <b>${s.windowSec} ثانية</b> على Binance أو Bybit أو OKX " +
+            "خلال <b>${s.windowSec} ثانية</b> على " +
+            Sources.all.filter { it.id in s.exchanges }.joinToString(" أو ") { it.name } + " " +
             "(${Config.symbolsLabel(s)}).\n\n" +
             "لا تحتاج إلى أي Token أو مفاتيح API.\n\n" +
             "$DEPENDENCY_NOTE\n\n" +

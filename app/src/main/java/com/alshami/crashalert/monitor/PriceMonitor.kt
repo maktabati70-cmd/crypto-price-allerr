@@ -9,7 +9,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
 
-/** Polls Binance, Bybit and OKX in parallel and feeds the crash detector. */
+/** Polls Binance, Bybit, OKX and Pionex in parallel and feeds the crash detector. */
 class PriceMonitor(private val onCrash: (CrashEvent) -> Unit) {
 
     private val client = OkHttpClient.Builder()

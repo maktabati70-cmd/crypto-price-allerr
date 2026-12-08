@@ -90,7 +90,27 @@ object OkxSource : PriceSource {
     }
 }
 
+/** Pionex public market data: GET /api/v1/market/tickers?type=SPOT (weight 1, no key). */
+object PionexSource : PriceSource {
+    override val id = "pionex"
+    override val name = "Pionex"
+    override fun fetch(client: OkHttpClient): Map<String, Double> {
+        val j = JSONObject(httpGet(client, "https://api.pionex.com/api/v1/market/tickers?type=SPOT"))
+        if (!j.optBoolean("result", false)) {
+            throw IOException("Pionex: ${j.optString("code")} ${j.optString("message")}".trim())
+        }
+        val list = j.getJSONObject("data").getJSONArray("tickers")
+        val out = HashMap<String, Double>(list.length())
+        for (i in 0 until list.length()) {
+            val o = list.getJSONObject(i)
+            val sym = o.optString("symbol")
+            if (sym.endsWith("_USDT")) putUsdt(out, sym.removeSuffix("_USDT"), o.optString("close"))
+        }
+        return out
+    }
+}
+
 object Sources {
-    val all: List<PriceSource> = listOf(BinanceSource, BybitSource, OkxSource)
+    val all: List<PriceSource> = listOf(BinanceSource, BybitSource, OkxSource, PionexSource)
     fun name(id: String) = all.firstOrNull { it.id == id }?.name ?: id
 }

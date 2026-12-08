@@ -23,7 +23,7 @@ import com.alshami.crashalert.util.L
 
 /**
  * Foreground service on the MAIN phone. Hosts both:
- *  - the price monitor (Binance / Bybit / OKX, crash = −X% within N seconds), and
+ *  - the price monitor (Binance / Bybit / OKX / Pionex, crash = −X% within N seconds), and
  *  - the Telegram bot (single getUpdates consumer + broadcasts to all subscribers).
  * Keeps running with the screen off (partial wake lock + Wi-Fi lock), restarts after reboot.
  */

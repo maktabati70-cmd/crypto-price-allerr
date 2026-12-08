@@ -177,6 +177,7 @@ class MainActivity : AppCompatActivity() {
         b.chkBinance.isChecked = "binance" in s.exchanges
         b.chkBybit.isChecked = "bybit" in s.exchanges
         b.chkOkx.isChecked = "okx" in s.exchanges
+        b.chkPionex.isChecked = "pionex" in s.exchanges
     }
 
     private fun trimNum(d: Double) = if (d % 1.0 == 0.0) d.toInt().toString() else d.toString()
@@ -197,6 +198,7 @@ class MainActivity : AppCompatActivity() {
                 if (b.chkBinance.isChecked) add("binance")
                 if (b.chkBybit.isChecked) add("bybit")
                 if (b.chkOkx.isChecked) add("okx")
+                if (b.chkPionex.isChecked) add("pionex")
             }
             when {
                 drop == null || drop < 0.5 || drop > 50 -> toast("نسبة الهبوط بين 0.5 و 50")
